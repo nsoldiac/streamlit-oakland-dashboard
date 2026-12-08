@@ -71,8 +71,8 @@ with tab1:
 
     # Filter the data
     filtered_crime_df = crime_df[
-        (crime_df['date_month'] <= pd.to_datetime(to_year, format='%Y'))
-        & (pd.to_datetime(from_year, format='%Y') <= crime_df['date_month'])
+        (crime_df['date_month'] <= pd.to_datetime(str(to_year), format='%Y'))
+        & (pd.to_datetime(str(from_year), format='%Y') <= crime_df['date_month'])
     ]
 
     altair_crimeChart = alt.Chart(filtered_crime_df).mark_line(interpolate="monotone").encode(
@@ -85,7 +85,7 @@ with tab1:
         title=alt.Title(text='Crime Counts for top crime types', anchor='start', dx=45, subtitle="Source: Oakland Open Data Platform, OPD's CrimeWatch dataset")
     )
 
-    st.altair_chart(altair_crimeChart.interactive(), use_container_width=True)
+    st.altair_chart(altair_crimeChart.interactive(), width='stretch')
     ''
         
     col1, col2 = st.columns(2, gap='large')
@@ -121,7 +121,7 @@ with tab1:
             labelExpr="format(datum.value, '.0%')"
         )
         
-        st.altair_chart((altair_stopsChart).interactive(), use_container_width=True)
+        st.altair_chart((altair_stopsChart).interactive(), width='stretch')
         ''
         
 
@@ -161,8 +161,8 @@ with tab1:
             title=alt.Title(text="Average Police call to arrival in minutes", anchor='start', dx=30, subtitle="Source: OPD's Supplemental Biannual Staffing Report (updated September 2023)") 
         )
 
-        # st.altair_chart((altair_crimeChart + annotation_layer).interactive(), use_container_width=True)
-        st.altair_chart(altair_opd_call_wait.interactive(), use_container_width=True)
+        # st.altair_chart((altair_crimeChart + annotation_layer).interactive(), width='stretch')
+        st.altair_chart(altair_opd_call_wait.interactive(), width='stretch')
 
 
         st.divider()
@@ -286,7 +286,7 @@ with tab2:
             ''
             ''
             ''
-            # st.subcol_left(altair_campaign_funding, use_container_width=True)
+            # st.subcol_left(altair_campaign_funding, width='stretch')
             total_funding = filtered_campaign_funding_df['amount'].sum()
             formatted_funding = "${:,.0f}".format(total_funding)
             prior_year = race_year - 1
@@ -322,7 +322,7 @@ with tab2:
                 (alt.datum.Year == race_year) & (alt.datum.Campaign_type == race_type)
             )
             
-            st.altair_chart(altair_campaign_funding, use_container_width=True)
+            st.altair_chart(altair_campaign_funding, width='stretch')
 
         ''
         ''
@@ -362,8 +362,8 @@ with tab2:
             title=alt.Title(text='Labor Campaign funding vs Non-Labor', anchor='start', dx=45, subtitle="Source: Oakland Open Data Platform, Public Ethics Commission's Candidate Contributions dataset")
         )
 
-        # st.altair_chart((altair_crimeChart + annotation_layer).interactive(), use_container_width=True)
-        st.altair_chart(altair_fundingLabor.interactive(), use_container_width=True)
+        # st.altair_chart((altair_crimeChart + annotation_layer).interactive(), width='stretch')
+        st.altair_chart(altair_fundingLabor.interactive(), width='stretch')
 
     with col_funding_2:
         df_detailed_campaign_funding_by_filer = df_detailed_campaign_funding.groupby(['Filer']).agg({'amount': 'sum'}).reset_index().sort_values(by='amount', ascending=False)
@@ -402,7 +402,7 @@ with tab2:
             title=alt.Title(text='Labor contributions as share of all campaign funding', anchor='start', dx=45, subtitle="Source: Oakland Open Data Platform, Public Ethics Commission's Candidate Contributions dataset")
         )
 
-        st.altair_chart(altair_fundingLabor_percent, use_container_width=True)
+        st.altair_chart(altair_fundingLabor_percent, width='stretch')
 
     ''
 
@@ -483,10 +483,10 @@ with tab2:
 
         yzoom = alt.selection_interval(encodings=['y'], bind="scales", zoom="wheel![event.altKey]")
         altair_campaign_expenditures.add_params(yzoom)
-        st.altair_chart(altair_campaign_expenditures.interactive(), use_container_width=True)
+        st.altair_chart(altair_campaign_expenditures.interactive(), width='stretch')
 
     with col_expenditures_right:
-        agg_filtered_expenditures_df = filtered_expenditures_df.groupby(['committee_name']).agg({'amount': sum}).reset_index()
+        agg_filtered_expenditures_df = filtered_expenditures_df.groupby(['committee_name']).agg({'amount': 'sum'}).reset_index()
         altair_expenditures_arc = alt.Chart(agg_filtered_expenditures_df).mark_arc(
             innerRadius=50,padAngle=0.02
             ).encode(
@@ -507,7 +507,7 @@ with tab2:
                 height=350,
             )
             
-        st.altair_chart(altair_expenditures_arc, use_container_width=True)
+        st.altair_chart(altair_expenditures_arc, width='stretch')
 
     # Table for detailed campaign expenditures
     st.data_editor(
@@ -541,7 +541,7 @@ with tab3:
     
     # Filter and aggregate data for 2023 and 2024
     df_service_requests_aggregated = df_service_requests[(df_service_requests['Year'].isin([ 2023, 2024]))].groupby(['Category']).agg({'Count': list}).reset_index()
-    df_status_sum_rates = df_service_requests[(df_service_requests['Year'].isin([2023, 2024]))].groupby(['Category','Status']).agg({'Count': sum}).reset_index()
+    df_status_sum_rates = df_service_requests[(df_service_requests['Year'].isin([2023, 2024]))].groupby(['Category','Status']).agg({'Count': 'sum'}).reset_index()
     # Pivot the Count in df_status_sum_rates by Status
     df_status_sum_rates_pivot = df_status_sum_rates.pivot(index='Category', columns='Status', values='Count').reset_index()
 
@@ -606,4 +606,4 @@ with tab3:
             & (alt.datum.Year >= 2022)
         )
 
-        st.altair_chart(altair_service_requests.interactive(), use_container_width=True)
+        st.altair_chart(altair_service_requests.interactive(), width='stretch')
