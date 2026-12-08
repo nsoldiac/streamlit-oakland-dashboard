@@ -1,6 +1,5 @@
 streamlit
 git+https://github.com/streamlit/gsheets-connection
-pandasql  # this is for example/st_app.py onlystreamlit==1.22
-st-gsheets-connection
 numpy
-pandasql  
+# sql_metadata 3.x mis-parses some queries (e.g. with inline comments), which breaks conn.query()
+sql_metadata<3
