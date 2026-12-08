@@ -95,8 +95,8 @@ with tab1:
         ### Stops data (from Tim's sheet)
         url_stops = 'https://docs.google.com/spreadsheets/d/1bDUZO6l8xTXYz0K_ABJlPZbgh_mef4cvle70sgO_gXM/edit?gid=1616870163#gid=1616870163'
         df_stops = conn.query('''
-                            select * --Year_Quarter, Difference_YoY
-                            from "OPD Quarterly Crime stats" 
+                            select *
+                            from "OPD Quarterly Crime stats"
                             where Crimes_2 = 'Violent Crime Index (homicide, aggravated assault, rape, robbery)'
                             ''', spreadsheet=url_stops)
         # Year column to string
